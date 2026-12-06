@@ -17,6 +17,15 @@
     <DebugType>none</DebugType>
   </PropertyGroup>
 
+  <ItemGroup>
+    <InternalsVisibleTo Include="Oblivionis.Checks" />
+  </ItemGroup>
+
+  <!-- 独立检查项目和发布目录不参与主程序编译。 -->
+  <ItemGroup>
+    <Compile Remove="tests/**/*.cs;publish/**/*.cs" />
+  </ItemGroup>
+
   <!-- Q版丰川祥子贴纸（嵌入资源） -->
   <ItemGroup>
     <EmbeddedResource Include="assets\sakiko.png">
