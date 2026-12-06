@@ -57,8 +57,6 @@ internal sealed partial class ShutdownForm : Form
 
         AddLabel(Text, titleFont, ColInk, 84, 22, 226, 26).MouseDown += DragLabel;
         AddLabel("SHUTDOWN CONFIRMATION", subFont, ColDim, 86, 50, 210, 20).MouseDown += DragLabel;
-        AddLabel("确定让这台电脑进入忘却吗？", bold, ColInk, 28, 84, 282, 25);
-        AddLabel("请先保存工作。立即关机和重启不可撤销。", ui, ColDim, 28, 110, 360, 23);
         var card = new Panel { Bounds = new Rectangle(28, 138, 364, 76) };
         card.Paint += (_, e) =>
         {
