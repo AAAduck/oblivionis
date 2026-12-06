@@ -513,9 +513,12 @@ public class ShutdownForm : Form
         {
             crescent.AddEllipse(MoonRect);
             var cut = new Rectangle(MoonRect.X + P(10), MoonRect.Y - P(4), MoonRect.Width, MoonRect.Height);
-            var inner = new GraphicsPath();
-            inner.AddEllipse(cut);
-            crescent.AddPath(inner, false);
+            using (var inner = new GraphicsPath())
+            {
+                inner.AddEllipse(cut);
+                inner.Reverse(); // 反转内圆绕向，FillPath 才会把它当作“洞”而不是第二个实心圆
+                crescent.AddPath(inner, false);
+            }
             using (var brush = new LinearGradientBrush(MoonRect, ColMoonA, ColMoonB, 45f))
                 g.FillPath(brush, crescent);
         }
