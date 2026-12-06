@@ -73,18 +73,15 @@ internal sealed partial class ShutdownForm
                 g.FillPath(pg, halo);
             }
         }
-        using (var crescent = new GraphicsPath())
+        // 真正的集合差集：只保留外圆减去内圆的部分。内圆超出外圆的区域不会
+        // 像 GraphicsPath 缠绕那样被反过来填成第二个实心圆。
+        using (var crescent = new Region(MoonRect))
+        using (var cut = new GraphicsPath())
         {
-            crescent.AddEllipse(MoonRect);
-            var cut = new Rectangle(MoonRect.X + P(10), MoonRect.Y - P(4), MoonRect.Width, MoonRect.Height);
-            using (var inner = new GraphicsPath())
-            {
-                inner.AddEllipse(cut);
-                inner.Reverse(); // 反转内圆绕向，FillPath 才会把它当作“洞”而不是第二个实心圆
-                crescent.AddPath(inner, false);
-            }
+            cut.AddEllipse(new Rectangle(MoonRect.X + P(10), MoonRect.Y - P(4), MoonRect.Width, MoonRect.Height));
+            crescent.Exclude(cut);
             using (var brush = new LinearGradientBrush(MoonRect, ColMoonA, ColMoonB, 45f))
-                g.FillPath(brush, crescent);
+                g.FillRegion(brush, crescent);
         }
 
         using (var pen = new Pen(ColBorder))
