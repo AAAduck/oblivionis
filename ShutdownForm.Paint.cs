@@ -73,15 +73,19 @@ internal sealed partial class ShutdownForm
                 g.FillPath(pg, halo);
             }
         }
-        // 真正的集合差集：只保留外圆减去内圆的部分。内圆超出外圆的区域不会
-        // 像 GraphicsPath 缠绕那样被反过来填成第二个实心圆。
-        using (var crescent = new Region(MoonRect))
-        using (var cut = new GraphicsPath())
+        // 真正的集合差集：外椭圆减去内椭圆。注意 Region(Rectangle) 是矩形区域，
+        // 必须先用 GraphicsPath.AddEllipse 定义外圆，否则会画出方块被挖洞的形状。
+        using (var outer = new GraphicsPath())
         {
-            cut.AddEllipse(new Rectangle(MoonRect.X + P(10), MoonRect.Y - P(4), MoonRect.Width, MoonRect.Height));
-            crescent.Exclude(cut);
-            using (var brush = new LinearGradientBrush(MoonRect, ColMoonA, ColMoonB, 45f))
-                g.FillRegion(brush, crescent);
+            outer.AddEllipse(MoonRect);
+            using (var crescent = new Region(outer))
+            using (var cut = new GraphicsPath())
+            {
+                cut.AddEllipse(new Rectangle(MoonRect.X + P(10), MoonRect.Y - P(4), MoonRect.Width, MoonRect.Height));
+                crescent.Exclude(cut);
+                using (var brush = new LinearGradientBrush(MoonRect, ColMoonA, ColMoonB, 45f))
+                    g.FillRegion(brush, crescent);
+            }
         }
 
         using (var pen = new Pen(ColBorder))
